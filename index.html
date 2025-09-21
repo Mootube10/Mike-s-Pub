@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mike's Pub</title>
+  <title>Mark's Pub</title>
   <style>
     /* Reset */
     * {
@@ -42,6 +42,7 @@
       color: #f5f5f5;
       text-decoration: none;
       font-weight: bold;
+      cursor: pointer;
     }
 
     nav a:hover {
@@ -51,6 +52,11 @@
     section {
       padding: 40px 20px;
       text-align: center;
+      display: none; /* hidden by default */
+    }
+
+    section.active {
+      display: block; /* show only active */
     }
 
     .menu {
@@ -81,18 +87,19 @@
 </head>
 <body>
   <header>
-    <h1>🍺 Mike's Pub 🍺</h1>
+    <h1>🍺 Mark's Pub 🍺</h1>
     <p>Where Robloxians come to chill, chat, and have fun!</p>
   </header>
 
   <nav>
-    <a href="#about">About</a>
-    <a href="#menu">Menu</a>
-    <a href="#events">Events</a>
-    <a href="#contact">Contact</a>
+    <a onclick="showPage('about')">About</a>
+    <a onclick="showPage('menu')">Menu</a>
+    <a onclick="showPage('events')">Events</a>
+    <a onclick="showPage('contact')">Contact</a>
   </nav>
 
-  <section id="about">
+  <!-- Pages -->
+  <section id="about" class="active">
     <h2>About Us</h2>
     <p>Welcome to Mark's Pub – a cozy hangout spot for players to meet friends, enjoy drinks (non-alcoholic Roblox style), and take part in fun events. Built for the Roblox community, by the Roblox community!</p>
   </section>
@@ -137,5 +144,14 @@
   <footer>
     <p>&copy; 2025 Mark's Pub | Made with ❤️ for the community</p>
   </footer>
+
+  <script>
+    function showPage(pageId) {
+      const sections = document.querySelectorAll("section");
+      sections.forEach(sec => sec.classList.remove("active"));
+      document.getElementById(pageId).classList.add("active");
+    }
+  </script>
 </body>
 </html>
+
